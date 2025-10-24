@@ -1,36 +1,155 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Advanced Task Management App
+
+A modern, advanced task management application built with Next.js featuring an interactive 3D visualization widget. This project demonstrates advanced frontend development techniques including state management, dynamic theming, and Three.js integration.
+
+## Features
+
+- **Kanban Board Layout** - Visual task organization with drag-and-drop columns (To Do, In Progress, Done)
+- **Dark/Light Mode** - Seamless theme switching with smooth transitions
+- **Interactive 3D Widget** - Rotating cube that changes color based on task completion rate
+  - Gray: No tasks completed
+  - Red: Some progress (< 50%)
+  - Orange: Half complete (≥ 50%)
+  - Green: All tasks complete (100%)
+- **Task Cards** with progress tracking, comments, attachments, and team member avatars
+- **Collapsible Sidebar** - Project and task organization with expandable sections
+
+## Tech Stack
+
+- **Framework**: Next.js 15 (App Router)
+- **Styling**: Tailwind CSS
+- **3D Graphics**: React Three/Fiber
+- **Icons**: Lucide React
+- **Language**: TypeScript
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
 
+- Node.js 18.x or higher
+- npm, yarn, pnpm, or bun
+
+### Installation
+
+1. Clone the repository:
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone <repository-url>
+cd advanced-todo-tobams
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. Install dependencies:
+```bash
+npm install
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+3. Run the development server:
+```bash
+npm run dev
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+4. Open [http://localhost:3000](http://localhost:3000) in your browser
 
-## Learn More
+### Build for Production
+```bash
+npm run build
+npm start
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Project Structure
+```
+task-management-app/
+├── app/
+│   ├── page.tsx          # Main application component
+│   ├── layout.tsx        # Root layout
+│   └── globals.css       # Global styles with Tailwind directives
+├── public/               # Static assets
+└── package.json          # Dependencies
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Key Components
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### SmallProgressCube
+A 3D widget built with Three.js that visualizes task completion in real-time. The cube rotates continuously and scales up on hover, providing immediate visual feedback on project progress.
 
-## Deploy on Vercel
+### TaskCard
+Displays individual task information including:
+- Task title and project name
+- Progress bar with color-coded completion status
+- Metadata (comments, attachments, assignees)
+- Due dates
+- Progress cube (changes color depending on completion rate)
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Sidebar Navigation
+Collapsible navigation with:
+- Project organization (3 projects)
+- Task filtering by status
+- Quick access to team features
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Customization
+
+### Adding New Tasks
+
+Tasks are stored in the component state. To add new tasks, modify the initial state array in `app/page.tsx`:
+```typescript
+const [tasks, setTasks] = useState([
+  {
+    id: 12,
+    title: 'Your task title',
+    project: 'Project name',
+    status: 'To do', // 'To do' | 'In progress' | 'Done'
+    progress: 5, // 0-10
+    date: '1 Jan 2023',
+    comments: 0,
+    attachments: 0,
+    assignees: 1
+  },
+  // ... existing tasks
+]);
+```
+
+### Customizing Colors
+
+Edit the color schemes in `app/page.tsx`:
+
+- Progress bar colors: `getProgressColor()` function
+- 3D cube colors: `SmallProgressCube` component
+- Theme colors: Tailwind classes throughout components
+
+## Deployment
+
+### Deploy to Vercel
+
+1. Push your code to GitHub
+2. Import your repository on [Vercel](https://vercel.com)
+3. Vercel will automatically detect Next.js and configure build settings
+4. Click "Deploy"
+
+### Environment Variables
+
+No environment variables are required for this project as it uses client-side state management only.
+
+## Performance Considerations
+
+- Task cards use conditional rendering to optimize performance
+- Tailwind CSS provides minimal CSS bundle size
+
+## Browser Support
+
+- Chrome/Edge (latest)
+- Firefox (latest)
+- Safari (latest)
+- Requires WebGL support for 3D visualization
+
+## License
+
+This project is open source and available under the MIT License.
+
+## Acknowledgments
+
+- React Three/Fiber for 3D graphics capabilities
+- Lucide for the icon set
+- Vercel for Next.js framework
+
+---
+
+Built with Next.js and deployed on Vercel.
