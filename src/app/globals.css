@@ -3,6 +3,7 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  --font-exo2: "Exo 2", sans-serif;
 }
 
 @theme inline {
@@ -19,8 +20,60 @@
   }
 }
 
+/* Add this to your global.css (e.g., app/globals.css or styles/global.css) */
+
+.scrollbar-hide {
+  /* Firefox */
+  scrollbar-width: none;
+  /* Safari and Chrome */
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.scrollbar-thin {
+  /* Firefox */
+  scrollbar-width: thin;
+  /* Safari and Chrome */
+  &::-webkit-scrollbar {
+    width: 8px; /* Very thin width */
+  }
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  &::-webkit-scrollbar-thumb {
+    background: theme(
+      "colors.gray.400"
+    ); /* Subtle thumb color (Tailwind-aware) */
+    border-radius: 2px;
+  }
+  &::-webkit-scrollbar-thumb:hover {
+    background: theme("colors.gray.500");
+  }
+}
+
+.dark .scrollbar-thin {
+  &::-webkit-scrollbar-thumb {
+    background: theme("colors.gray.600"); /* Darker thumb for dark mode */
+  }
+  &::-webkit-scrollbar-thumb:hover {
+    background: theme("colors.gray.500");
+  }
+}
+
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-exo2);
+}
+
+.tree-line::before {
+  content: "";
+  position: absolute;
+  left: 0.75rem; /* Matches pl-3 */
+  top: 0;
+  bottom: 100%;
+  width: 1px;
+  background-color: currentColor;
+  opacity: 0.3;
 }
